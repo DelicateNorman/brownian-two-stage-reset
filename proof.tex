@@ -1,0 +1,281 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\renewcommand{\sfdefault}{cmss}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Brownian search with a two-stage reset clock},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\fontfamily{cmss}\selectfont\small\color{green}STATISTICAL MECHANICS \quad / \quad RESETTING}
+\fancyhead[R]{\fontfamily{cmss}\selectfont\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\fontfamily{cmss}\selectfont\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+{\huge\bfseries\color{ink}Brownian search with a two-stage reset clock\par}
+{\large\color{green}How much is lost by allowing only a finite set of rates?\par}
+Xinglang Zhang \quad Independent Researcher\hfill Zhiqing Cui \quad HKUST
+
+\subt{1 \quad Two successive events trigger a reset}
+A point target is drawn once at distance $x>0$ to the right with density $2\ee^{-2x}$. It stays there throughout the search. On each attempt start Brownian motion at zero, with variance $2t$ in time $t$. Stop at the first hit. If a reset clock rings before that, return instantly to zero and start afresh.
+
+At the start of every attempt independently choose a rate from a common probability law on at most $M$ positive rates. The clock duration is the sum of two conditionally independent exponential times at that same rate. Clock and particle are independent. There is no adaptation to failures or particle positions.
+
+Write $J_M$ for the infimum of the mean search time, averaging over the target, motion and clocks. Use natural logarithms. For an unrestricted reset law the exponential clock of rate one has mean search time one for this target prior, related to the conjugate distributions of Evans and Ray \cite{ER}.
+
+\textbf{Open question.} Does the following limit exist as a finite real number? If so, determine it.
+\[
+ \lim_{M\to\infty}
+ \frac{\log(J_M-1)+2\pi\sqrt{6M}}{\log M}.
+\]
+
+\subt{Results for review}
+Every $J_M$ is attained, $1<J_{M+1}<J_M$, and
+\[
+ \boxed{\displaystyle \log(J_M-1)=-2\pi\sqrt{6M}+O(\log M).}
+\]
+The leading constant comes from two matching counts on a log-rate scale. A lower bound tests a weighted Cauchy matrix after two differentiations of the success probability. An upper bound uses a positive quadrature with a varying density of nodes. The proof tracks the nonlinear cost of conditioning on successive failed attempts.
+
+The clocks here are a special case of gamma resetting \cite{R}. The estimates draw on the exponential approximation methods in \cite{D}. The open question asks for the power of $M$ multiplying the leading decay, allowing a factor $M^{o(1)}$.
+\page{2 \quad A positive formula for the loss}
+Parameterize the physical rate by $s^2$ with $s>0$. For a single rate let $g_s(x)$ be the probability of hitting the target during an attempt and $a_s(x)$ the mean duration actually used. Then
+\[
+ g_s(x)=(1+sx/2)\ee^{-sx},\qquad
+ a_s(x)=\frac{2-(2+sx/2)\ee^{-sx}}{s^2}.
+\]
+Indeed the free hitting time $\tau_x$ has Laplace transform $\E\exp(-s^2\tau_x)=\ee^{-sx}$ by the Brownian hitting equation. Clock survival at $t$ is $(1+s^2t)\ee^{-s^2 t}$. Apply $1-r\partial_r$ at $r=s^2$ to $\E\exp(-r\tau_x)$ and to $\E\int_0^{\tau_x}\exp(-rt)\dd t$ respectively.
+
+For a positive finite mixture let $G,A$ be the corresponding combinations of $g_s,a_s$. The renewal equation conditional on $x$ gives mean time $A(x)/G(x)$, so a common scaling of all weights cancels. Direct differentiation yields $a_s''=-g_s$, $a_s(0)=a_s'(\infty)=0$. Thus
+\[
+ A(x)=\int_0^\infty \min(x,y)G(y)\dd y,\qquad
+ J(G)=2\int_0^\infty \ee^{-2x} A(x)/G(x)\dd x .
+\]
+At infinity $A$ tends to a positive constant and $G$ is comparable to $x\ee^{-s_0x}$ with $s_0$ the smallest active parameter. The cost is finite exactly when $s_0<2$.
+
+\subt{The continuously mixed benchmark}
+Rate parameters distributed as $2s^{-3}\dd s$ on $[1,\infty)$ implement an exponential clock of rate one. In physical rates $r=s^2$ the density is $r^{-2}$, so the mixed clock density is $\int_1^\infty r^{-2}r^2t\ee^{-rt}\dd r=\ee^{-t}$. This gives $G_*(x)=\ee^{-x}$, $A_*(x)=1-\ee^{-x}$ and $J(G_*)=1$.
+
+Put $q(x)=\ee^x G(x)$ and $K(x,y)=\min(x,y)\ee^{-x-y}$. Symmetrizing the cost gives
+\[
+ J(G)-1=\iint_{(0,\infty)^2}K(x,y)
+     \frac{(q(x)-q(y))^2}{q(x)q(y)}\dd x\dd y. \tag{1}
+\]
+In fact $2\iint K=1$. Equality would require $G$ proportional to $G_*$. No finite mixture achieves this since $G''(0)=0$ and $G_*''(0)=1$.
+\page{3 \quad Attainment and strict improvement}
+Take a minimizing sequence with at most $M$ atoms. Use the pairs
+\[
+ (a_s(x)/a_s(1),g_s(x)/a_s(1))
+\]
+as normalized building blocks and a vector of weights in the closed probability simplex. This gives exactly the same ratios $A/G$ since all weights can be adjusted by positive factors and renormalized.
+
+For each $x>0$ these pairs extend continuously to $s=0$ with value $(x,0)$ and to $s=\infty$ with value $(1,0)$. Passing to a subsequence in the compactified parameter set gives limiting sums. At least one positive-weight rate must be interior or the ratio diverges pointwise and Fatou's lemma contradicts finiteness of the infimum. Dropping any positive-weight endpoint contributions strictly decreases the limiting ratio for every positive $x$. Fatou's lemma thus excludes such endpoint contributions and proves attainment.
+
+\subt{An improving direction from the continuous mixture}
+Fix an optimizer $G$ of finite size. For any $s\ge1$ the one-sided derivative in the added direction $g_s$ is
+\[
+ D_s=2\int_0^\infty\ee^{-2x}
+ \left(\frac{a_s(x)}{G(x)}-\frac{A(x)g_s(x)}{G(x)^2}\right)\dd x ,
+\]
+allowing $-\infty$. In the difference quotient at a positive increment $h$, both terms have the additional multiplier $G/(G+h g_s)$. As $h\downarrow0$ it increases to one. The positive term is integrable uniformly over $s\ge1$ by $a_s\le2$ and the tail criterion, so passage to the limit is justified for both terms.
+
+Average over $2s^{-3}\dd s$ on $[1,\infty)$. By Tonelli for the separate terms,
+\[
+ \int_1^\infty 2s^{-3}D_s\dd s
+ =2\int_0^\infty\ee^{-2x}
+ \left(\frac{A_*(x)}{G(x)}-\frac{A(x)G_*(x)}{G(x)^2}\right)\dd x .
+\]
+Using the kernel of Section 2 and symmetrizing, this becomes
+\[
+ -\iint K(x,y)
+ \frac{(q(x)-q(y))^2(q(x)+q(y))}{q(x)^2 q(y)^2}\dd x\dd y<0 .
+\]
+Strictness follows from nonconstancy of $q$. Some added atom therefore reduces the cost for small positive weight. Normalizing the new weights preserves this improvement. In particular every optimum at budget $M$ uses exactly $M$ distinct rates.
+\page{4 \quad From search time to a low-rank kernel}
+Assume $J(G)-1=\delta^2$ with $D=\log(1/\delta)$ large. All unspecified constants below are independent of the rates and $D$. By (1) choose $y\in[1,2]$ with the inner loss integral at most $\delta^2$. Set $U=G/q(y)$, $f(x)=U(x)-\ee^{-x}$. Since $\min(x,y)\ge x/4$ on $0<x\le4$,
+\[
+ \int_0^4 x\frac{|f(x)|^2}{U(x)}\dd x\le C\delta^2. \tag{2}
+\]
+For $0<z\le2$, Cauchy--Schwarz on $[z/2,3z/2]$ bounds $L=\int_{z/2}^{3z/2}|f(x)|\dd x$ by $C\delta\sqrt{1+L/z}$, using $U\le1+|f|$. Hence $L\le C(\delta+\delta^2/z)$.
+
+\subt{Recovering a second derivative}
+For $2\ee^{-D/3}\le z\le2$ we claim
+\[
+ |f''(z)|\le C D^6\delta/z^3. \tag{3}
+\]
+For $|w|\le3/4$, $|g_s(z(1+w))|\le Cg_s(z/8)$ by the explicit formula. Also $U(z/8)\le C$ by monotonicity of $U$ and the preceding local bound on $[z/16,3z/16]$. Positivity of the mixture now bounds $|f(z(1+w))|$ uniformly in this complex disk.
+
+On the real interval $|w|\le1/2$ take the Taylor polynomial of degree $\lceil4D\rceil$ at zero in $w$. Its uniform error is $O(\delta)$ by the disk estimate and Cauchy's formula. Its $L^1$ norm is $O(\delta/z)$. A polynomial of degree $d$ on this fixed interval has supremum bounded by $C d^2$ times its $L^1$ norm by Markov's derivative inequality, using an interval of length $c/d^2$ about a maximum on which half its size persists. Two further applications give a second derivative bound of $C d^6$ times the $L^1$ norm. The Taylor polynomial has the exact second derivative at zero in $w$, proving (3).
+
+The special feature of this clock is $g_s''(x)/x=(s^3/2)\ee^{-sx}$. Consequently $U''(x)/x$ is a sum of at most $M$ exponentials. We compare it with $\ee^{-x}/x$ using matrices of sums of pairs of arguments.
+\page{5 \quad How many rates are necessary?}
+Take $S=D-12\log D>0$, define
+\[
+ \rho(t)=(S-3t)/\pi^2,\qquad
+ \int_0^{t_i}\rho(t)\dd t=i,\quad
+ i=0,\ldots,\left\lfloor S^2/(6\pi^2)\right\rfloor,\quad
+ 0\le t_i\le S/3,
+\]
+and let $x_i=\ee^{-t_i}$. For $z=x_i+x_j$ compare the matrices
+\[
+ B_{ij}=x_i^2 x_j^2\,\frac{\ee^{-z}}z,\qquad
+ L_{ij}=x_i^2 x_j^2\,\frac{U''(z)}z .
+\]
+By (3) and $x_i x_j\le z^2/4$, each error is at most $C D^6\delta$, so $\|B-L\|_{\rm op}\le C D^8\delta$. The rank of $L$ is at most $M$.
+
+\subt{Controlling the inverse}
+The matrix $B$ is positive definite by the Laplace representation of $1/(x_i+x_j)$ and independence of the exponentials. The Cauchy determinant identity, applied also after deleting row and column $i$, gives
+\[
+ (B^{-1})_{ii}=2 x_i^{-3} \ee^{2x_i}
+          \prod_{j\ne i}\coth^2(|t_i-t_j|/2).
+\]
+Let $k(u)=2\log\coth(|u|/2)$. This even kernel is decreasing for $u>0$, with finite first absolute moment and integral $\pi^2$ over the line, since $k(u)=4\sum_{m\ge1,\ m\ \mathrm{odd}}\ee^{-m|u|}/m$.
+
+Each consecutive interval $[t_j,t_{j+1}]$ has unit $\rho$-mass. Bounding a sample of $k$ by its average on the adjacent interval towards $t_i$, on either side, yields
+\[
+ \sum_{j\ne i}k(t_j-t_i)\le
+ \int_0^{S/3} k(t-t_i)\rho(t)\dd t\le
+ \pi^2\rho(t_i)+C=S-3t_i+C .
+\]
+The second inequality uses $\rho(t)\le\rho(t_i)+3|t-t_i|/\pi^2$. Thus $\|B^{-1}\|_{\rm op}\le\Tr B^{-1}\le C D^2\ee^S$.
+
+The product of the norm bounds is at most $C D^{10}\ee^{S-D}=o(1)$. Therefore $L$ is invertible and
+\[
+ M\ge\lfloor S^2/(6\pi^2)\rfloor+1
+ =D^2/(6\pi^2)-O(D\log D). \tag{4}
+\]
+\page{6 \quad A positive quadrature for resetting}
+To match (4) from above take a large parameter $D$. Use the norm
+\[
+ \|f\|_{\HH}^2=\int_0^\infty \min(x,1)\ee^x |f(x)|^2\dd x .
+\]
+We construct a positive sum $G$ with
+\[
+ \|G-G_*\|_{\HH}\le C D^K\ee^{-D},\qquad
+ G(x)\ge cD^{-2}\ee^{-x} \tag{5}
+\]
+for an absolute exponent $K$. These estimates are taken before normalizing the weights. Indeed (1) is invariant under scaling. With $q\ge cD^{-2}$, use $(q(x)-q(y))^2\le2(q(x)-1)^2+2(q(y)-1)^2$ and $\int\min(x,y)\ee^{-y}\dd y\le\min(x,1)$ to get
+\[
+ J(G)-1\le C D^4\|G-G_*\|_{\HH}^2 .
+\]
+
+\subt{Separating the low rates}
+Use $t=\log s$ to write
+\[
+ G_*=\int_0^\infty F(t)\dd t,\qquad
+ F(z)(x)=2\ee^{-2z}(1+x\ee^z/2)\exp(-x\ee^z).
+\]
+This is holomorphic with values in $\HH$ where $\Re(\ee^z)>1/2$, by local domination. For $\ee^t\cos v\ge1$ one has
+\[
+ \|F(t+\ii v)\|_{\HH}\le C\ee^{-3t}(\cos v)^{-2}
+\]
+by replacing $\min(x,1)$ by $x$ and rescaling $x$ by $\ee^t\cos v$.
+
+Take the entire function $\chi$ which on the real axis is the cumulative distribution of the density proportional to $\exp(-\cosh(t-5\log D))$. The density extends analytically and has modulus bounded by its fixed normalization factor for $|\Im z|\le\pi/2$. Integrating vertically gives a uniform bound on $\chi$ there. Also
+\[
+ \begin{array}{ll}
+ |\chi(t+\ii v)|\le C\exp(-cD^2)
+ & t\le2\log D+1,\quad |v|\le\pi/2-1/D,\\
+ |1-\chi(t)|\le C\exp(-cD^2)
+ & t\ge7\log D .
+ \end{array}
+\]
+For the first bound integrate from the far left along the shifted line, using $\cos v\ge c/D$ and $\cosh(t-5\log D)\ge cD^3$. The second follows from the real right tail.
+\page{7 \quad Placing the clock rates}
+Integrate $(1-\chi)F$ over $[0,\lceil7\log D\rceil]$ by Gauss--Lobatto rules with $m=\lceil20D\rceil$ points on each unit interval. The omitted tail is negligible by Section 6. On disks of radius $.55$ centered at the panel midpoints we have $\Re(\ee^z)\ge \ee^{-.05}\cos(.55)>1/2$, with a uniform norm bound for the integrand. Taylor polynomials of degree $m-1$ have error $O((10/11)^m)$ on each panel. Positivity and polynomial exactness of the rules give total error $O(\ee^{-D})$. There are $O(D\log D)$ nodes. The endpoint weight $1/[m(m-1)]$ on the first panel, together with $1-\chi(0)\ge1/2$, gives the second inequality of (5) since $F(0)\ge2\ee^{-x}$.
+
+\subt{High rates by a variable mesh}
+Following the quadratic-phase contour approach to exponential sums in \cite{D}, put
+\[
+ \Theta(z)=(Dz-3z^2/2)/\pi^2,\quad d=\pi/2-1/D,\qquad H=\chi F.
+\]
+Choose $a\in[2\log D,2\log D+1]$ and $b\in[(D-20)/3,(D-10)/3]$ where $\Theta$ is half-integral. This is possible for large $D$ by monotonicity and the phase increments on these intervals. Outside $[a,b]$ the real integral of $H$ over $[0,\infty)$ costs $O(\ee^{-D})$ in norm by Section 6. On this rectangle $a\le\Re z\le b,\ |\Im z|\le d$, $\Theta'$ has positive real part. The only integer preimages lie on the real segment, all simple.
+
+The residue theorem gives a positive quadrature by
+\[
+ \frac1{2\pi\ii}\oint \pi\cot(\pi\Theta(z))H(z)\dd z
+   =\sum_{\substack{a<t<b\\\Theta(t)\in\Z}}\frac{H(t)}{\Theta'(t)} .
+\]
+All vector integral identities can be tested against continuous linear functionals. On the vertical edges the real phase differs from a half-integer by at most $3d^2/(2\pi^2)<3/8$, so the cotangent is bounded. The norms of $H$ there are $O(D^2\ee^{-D})$ by the cutoff at $a$ and decay at $b$.
+
+On the upper and lower edges $\cot(\pi\Theta)$ differs from $\mp\ii$ by $O(\exp[-2d(D-3t)/\pi])$ for $t=\Re z$, since $D-3t\ge10$. After multiplication by $\|H(z)\|\le C D^2\ee^{-3t}$ the error is $O(D^2\ee^{-D})$. The two constant terms give the average of the horizontal integrals from left to right. Each may be shifted back to the real axis at the same vertical edge cost.
+\page{8 \quad Matching the counts}
+The total norm error on the high-rate part is $O(D^3\ee^{-D})$. Its number of nodes is at most
+\[
+ \Theta(D/3)+1=\frac{D^2}{6\pi^2}+1 .
+\]
+Combining the low and high parts proves (5). Each sample is a positive scalar multiple of the success function for rate $\ee^{2t}$. Normalization gives an admissible probability mixture with
+\[
+ M\le D^2/(6\pi^2)+O(D\log D),\qquad
+ J(G)-1\le C D^{10}\ee^{-2D}. \tag{6}
+\]
+
+\subt{Inverting the estimates}
+In (6) take $D=\pi\sqrt{6M}-K\log M$ with a sufficiently large constant $K$ to fit the budget for all large $M$. This gives an upper bound on $\log(J_M-1)$ of $-2\pi\sqrt{6M}+O(\log M)$. In particular $J_M\downarrow1$. Applying (4) to the optimizer with $D=-\frac12\log(J_M-1)$ gives $D=O(\sqrt M)$ first, then $D\le\pi\sqrt{6M}+O(\log M)$. This proves the leading estimate of Section 1.
+
+The lower bound loses powers of $D$ in recovering two derivatives and in estimating a matrix norm by its largest entry. The construction loses additional nodes near the lowest rates and powers of $D$ when converting a quadrature error to the nonlinear objective. These losses affect the requested logarithmic coefficient.
+
+\subt{A one-rate benchmark}
+For $M=1$ the minimum is unique. At fixed $x$, $a_s/g_s=x^2 r(sx)$ with
+\[
+ r(z)=\frac{2(\ee^z-1)-z/2}{z^2(1+z/2)}
+ =\frac{3}{2z(1+z/2)}+\frac23+\frac1{3(1+z/2)}
+ +\sum_{k\ge2}\frac{2z^k}{(k+2)!(1+z/2)}.
+\]
+The first term is strictly convex. The last terms are convex by differentiation, so $J(g_s)$ is strictly convex on $0<s<2$. Together with attainment, this proves uniqueness.
+
+For $B(u)=\ee^u\int_u^\infty\ee^{-t}\dd t/t$, direct integration gives
+\[
+ J(g_s)=\frac2{s^2}
+ \left[\frac4s B(4/s-2)-\frac12-\frac2s B(4/s)\right].
+\]
+Here $B'=B-1/u$. The interval verifier brackets the optimum using the derivative and evaluates this expression on the bracket.
+\page{9 \quad Reproducible search costs}
+\includegraphics[width=\linewidth]{search.png}
+
+\textbf{A.} Cumulative probabilities for $s$ after normalizing the trial weights, with the continuous law $1-s^{-2}$ for comparison. \textbf{B.} Relative error $\ee^x G(x)-1$ in the chance of hitting a target on one attempt. The mean cost depends on the variation of this curve through (1). A constant multiplicative change in $G$ cancels.
+
+\medskip
+\begin{center}
+\begin{tabular}{rll}
+\toprule
+Rates & Mean cost minus one, rounded & Scope\\
+\midrule
+1 & $4.7225736920\times10^{-3}$ & Unique optimum\\
+2 & $5.9399108117\times10^{-5}$ & Trial mixture\\
+3 & $1.4645225933\times10^{-6}$ & Trial mixture\\
+4 & $5.4743841723\times10^{-8}$ & Trial mixture\\
+\bottomrule
+\end{tabular}
+\end{center}
+The one-rate minimizer has $1.27196848298<s<1.27196848299$. For two through four rates, \texttt{trial.json} supplies pairs $(s,w)$ as integers in units of $10^{-8}$ with unnormalized weight $w$. We make no claim of optimality for these trials.
+
+The interval program integrates the renewal ratio for $0\le x\le96$ by complex ball quadrature. It multiplies numerator and denominator by $\ee^{s_0 x}$, where $s_0$ is the first parameter with weight $w_0$. Using $G(x)\ge w_0\ee^{-s_0x}$ bounds the remaining integral by
+\[
+  \frac{2\ee^{-96(2-s_0)}}{w_0(2-s_0)}
+       \sum_j\frac{2w_j}{s_j^2}.
+\]
+Separate floating-point quadrature uses (1) on $y=x+u$, $x,u>0$, and checks the clock formulas against the density of the free hitting time.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{ER} M. R. Evans and S. Ray, \emph{Stochastic resetting prevails over sharp restart for broad target distributions}, \href{https://arxiv.org/abs/2410.01941v2}{arXiv:2410.01941v2}, Eq.~(4).
+\bibitem{R} M. Radice, \emph{Diffusion processes with Gamma-distributed resetting and non-instantaneous returns}, \href{https://arxiv.org/abs/2201.01829v3}{arXiv:2201.01829v3}.
+\bibitem{D} D. Darrow, \emph{Sharp Gaussian approximation on the line}, \href{https://arxiv.org/abs/2612.31705v1}{arXiv:2612.31705v1}, Sections 2--3, especially Theorem 3.2 and its quadrature method.
+\end{thebibliography}
+\endgroup
+\end{document}

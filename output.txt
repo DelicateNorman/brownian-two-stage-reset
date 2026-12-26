@@ -1,0 +1,7 @@
+Unique M=1 minimizer s [1.2719684829846116015 +/- 2.77e-20] gap [0.0047225736920151127746 +/- 3.09e-23]
+M = 2 trial gap [5.9399108117414036718e-5 +/- 1.52e-25]
+M = 3 trial gap [1.4645225933278397887e-6 +/- 3.02e-26]
+M = 4 trial gap [5.4743841722827886435e-8 +/- 2.00e-29]
+Free hitting law matched 20 cases within absolute 2e-13.
+Symmetric loss matched four gaps at both orders within relative 2e-10.
+Rejected 64 malformed inputs and six valid menus missing their cost targets.
